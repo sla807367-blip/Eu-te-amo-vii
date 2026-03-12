@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Surpresa de Aniversário 🎁</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(45deg,#ff416c,#ff9a44);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+color:white;
+overflow:hidden;
+}
+
+.presente{
+width:150px;
+height:150px;
+background:red;
+position:relative;
+transform-style:preserve-3d;
+transition:1s;
+cursor:pointer;
+}
+
+.presente:hover{
+transform:rotateY(20deg) rotateX(10deg);
+}
+
+.fitaV{
+position:absolute;
+width:20px;
+height:100%;
+background:gold;
+left:65px;
+}
+
+.fitaH{
+position:absolute;
+height:20px;
+width:100%;
+background:gold;
+top:65px;
+}
+
+.tampa{
+width:170px;
+height:40px;
+background:red;
+position:absolute;
+top:-40px;
+left:-10px;
+transition:1s;
+}
+
+.aberto .tampa{
+transform:rotate(-60deg) translateY(-80px);
+}
+
+.mensagem{
+display:none;
+font-size:28px;
+margin-top:30px;
+text-align:center;
+}
+
+#jogo{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+.confete{
+position:absolute;
+font-size:30px;
+animation:cair 4s linear forwards;
+pointer-events:auto;
+}
+
+@keyframes cair{
+to{
+transform:translateY(110vh);
+}
+}
+
+#pontos{
+position:fixed;
+top:20px;
+left:20px;
+font-size:24px;
+}
+
+.secreta{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) translateY(20px);
+background:white;
+color:#ff416c;
+padding:40px;
+border-radius:20px;
+font-size:28px;
+text-align:center;
+box-shadow:0 0 30px rgba(0,0,0,0.3);
+z-index:10;
+opacity:0;
+animation: none;
+transition: all 1s ease;
+}
+
+.fogo{
+position:absolute;
+width:10px;
+height:10px;
+border-radius:50%;
+background:yellow;
+pointer-events:none;
+animation:explode 1s linear forwards;
+}
+
+@keyframes explode{
+0%{transform: scale(1); opacity:1;}
+100%{transform: scale(3) translateY(-200px) translateX(200px); opacity:0;}
+}
+
+@keyframes aparecerMensagem{
+0%{opacity:0; transform:translate(-50%,-50%) translateY(20px);}
+100%{opacity:1; transform:translate(-50%,-50%) translateY(0);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Clique no presente 🎁</h1>
+
+<div class="presente" id="presente" onclick="abrir()">
+
+<div class="tampa"></div>
+<div class="fitaV"></div>
+<div class="fitaH"></div>
+
+</div>
+
+<div class="mensagem" id="mensagem">
+🎉 Feliz Aniversário! 🎉<br>
+Pegue os confetes!
+</div>
+
+<div id="pontos">Pontos: 0</div>
+
+<div id="jogo"></div>
+
+<div class="secreta" id="secreta">
+💌 Mensagem secreta desbloqueada! 💌<br><br>
+Oii! Hoje você faz 17, o seu dia. Mais um ano de vida, mais responsabilidades chegando…<br>
+Eu quero que você saiba que é muito gratificante estar presente com você nesta data tão importante.<br>
+Faz tanto tempo que te conheci, com 13 anos, e agora você já está com 17! O tempo passa rápido, mas você continua sendo a pessoa incrível por quem eu me apaixonei.<br>
+Aproveite muito hoje, é o seu dia! Se divirta ao máximo, viva cada momento!<br>
+Parabéns, vitória! Eu te amo muitooo. Para o que precisar, eu sempre estarei aqui.<br>
+Desculpa por tudo e que Deus te abençoe, princesa! 💖🎂🎉
+</div>
+
+<script>
+
+let pontos = 0
+let desbloqueado = false
+
+function abrir(){
+
+document.getElementById("presente").classList.add("aberto")
+
+document.getElementById("mensagem").style.display="block"
+
+document.getElementById("jogo").style.display="block"
+
+setInterval(criarConfete,800)
+
+}
+
+function criarConfete(){
+
+let c = document.createElement("div")
+
+c.className="confete"
+
+c.innerHTML="🎉"
+
+c.style.left=Math.random()*100+"vw"
+
+c.onclick=function(){
+
+pontos++
+
+document.getElementById("pontos").innerHTML="Pontos: "+pontos
+
+c.remove()
+
+if(pontos >= 5 && !desbloqueado){
+desbloqueado = true
+let msg = document.getElementById("secreta")
+msg.style.display="block"
+msg.style.animation="aparecerMensagem 1s forwards"
+criarFogos()
+}
+
+}
+
+document.getElementById("jogo").appendChild(c)
+
+setTimeout(()=>{
+c.remove()
+},4000)
+
+}
+
+// Função para criar fogos de artifício
+function criarFogos(){
+for(let i=0;i<30;i++){
+let f = document.createElement("div")
+f.className="fogo"
+f.style.background = `hsl(${Math.random()*360},100%,50%)`
+f.style.left = Math.random()*100 + "vw"
+f.style.top = Math.random()*50 + "vh"
+document.body.appendChild(f)
+setTimeout(()=>{f.remove()},1000)
+}
+}
+
+</script>
+
+</body>
+</html>
